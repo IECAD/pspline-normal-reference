@@ -1,0 +1,8 @@
+{
+ "group": "r4-1",
+ "cells": 61,
+ "reps": 1000,
+ "workers": 12,
+ "seconds": 1723.8702006340027,
+ "replay_ok": 1.0
+}

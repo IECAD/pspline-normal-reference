@@ -100,6 +100,35 @@ R3-1 (registered predictions of Theorem 1; simulation only) was registered on 20
 
 Seven of the nine registered predictions held. Two failed by the registered rules and are reported as failed (Section 4.8, Table 15; Supplementary Table S52): A2, the unit-fill ratio at anomaly size 3 (1.85–2.07 against the registered 1.56), and C1, scale invariance (16 of 20 values within ±0.01 against the required 18; the four misses are at most 0.013, within 1.8 Monte Carlo standard errors).
 
+## First revision of the resubmission
+
+R4-1 (the simulations of Section 4.8 and R3-1 rerun with 1000 replicates, with the AUROC next to the AUC-PR) and R4-2 (one assumption of Theorem 1 relaxed at a time; simulation only) were registered together on 2026-12-24 at 00:43:49 (+09:00; self-recorded, as before), after the first review of the resubmitted manuscript. Before registration the 100-replicate results of R1-5 and R3-1 were known. The constants and the tolerances of the rules were computed from formulas only (`analysis/103_r4_predictions.py`, `104_r4_2_predictions.py`, `105_r4_tolerance_check.py`, fixed with the plans), and four code checks that print no values had been made. The full run of R4-1 and the cells of R4-2 had not been run, and the AUROC, the reference error measured against the true surface and the oracle reference had not been seen in any simulation cell. The plans, the prediction files, the judgement scripts and the fingerprints were written by the AI assistant (Claude Code) on 2026-12-23; the first author read a summary of the two plans and approved them before registration. The runs and the rule-based judgements (`analysis/106_r4_1_judge.py`, `107_r4_2_judge.py`) followed the same night, R4-1 first because two rules of R4-2 use two of its cells. The post-run record was appended to the plans. Fingerprints are in [`doc/R4_등록_지문.md`](doc/R4_등록_지문.md); read-only copies of the registered files are in `doc/registered/R4/`.
+
+| Registration | Registered version = first *k* lines of | *k* | SHA-256 (recorded) | Recorded at | Runs |
+|---|---|---|---|---|---|
+| R4-1 the simulations of Section 4.8 and R3-1 with 1000 replicates, AUROC and AUC-PR | `doc/실험R4-1_계획.md` | 97 | `fdc941d4fb51adf1b291ff1a5ead237ad2d19aef8380b576e0c3c41461120b45` | 2026-12-24 00:43:49 | full run from 00:43:56 (61 cells × 1000 replicates, 1724 s) and judgement, 2026-12-24 |
+| R4-2 one assumption of Theorem 1 relaxed at a time | `doc/실험R4-2_계획.md` | 110 | `792207c1b97ea8c52b6902541e91ef8cf2bc9717a1c235723a60971666e53db0` | 2026-12-24 00:43:49 | full run 01:14:22–01:18:48 (12 cells × 1000 replicates, 265 s) and judgement, 2026-12-24 |
+
+| File fixed with the R4 plans | SHA-256 |
+|---|---|
+| `experiments/expR4_sim.py` | `4a3cf201815a0f8e34e756fb21c206f92811da83403b066c48188fea768a6957` |
+| `analysis/103_r4_predictions.py` | `aeebe32f6d7982b9da910a4ab1b526c338a68a97cb386e3298868a17fc9a38f7` |
+| `analysis/out/103_r4_predictions.txt` | `55a4ac3e89c945b0902719f8b7a568a118a1ac9c039d465f2bf9e55186b41eee` |
+| `analysis/out/103_r4_predictions.json` | `09725a03db5589ddced7d36ba5aca2827660692b0b305cbbd5bec648d0e39e57` |
+| `analysis/104_r4_2_predictions.py` | `2e32bb1a24e7b15e4ae8e0bcd83176576acae38c5d286dfcf2438bb9ff924e34` |
+| `analysis/out/104_r4_2_predictions.txt` | `d15e44538e3d4012ab67090706532018c7b693f8ac4027a74c399b833504897b` |
+| `analysis/105_r4_tolerance_check.py` | `71c75fcd413e07775ce363d165d1dcabe2d5eb80c0ec85daf9bdb1f610f63aad` |
+| `analysis/out/105_r4_tolerance_check.txt` | `7f55554eaa17cac5ab8d9caecb7aa81da939ad9451f466564ad9a3cfaf2fef57` |
+| `analysis/106_r4_1_judge.py` | `26ec9fee4eb172ff2abbf7675aebc89cc7d616a832dfc6fcc64ad337e9ae6214` |
+| `analysis/107_r4_2_judge.py` | `1f0f7a21955833b29313efe337f6fb6fd6ce70d9ceb7dd0ab5127b8606535baa` |
+| `analysis/94_r3_judge.py` (reused, unchanged) | `ad5883b26f2eaf817ba9db52f83e4dbb334ed75cb950bc14719b8c8d359d2f00` |
+| `results/expR1/sim/contrasts.csv` (the 43 registered contrasts of R1-5; input of one rule) | `b4fd8452fe78c585b09d5131a4eebcdae2b24f7bd1bc607da8d83405b2b6b52f` |
+| `experiments/expR1_5_sim.py` (reused, unchanged) | `b36d43b6b6395b5e983dc39800680f746accfdf03321323a92eed6f290c93f97` |
+| `experiments/expR3_1_sim.py` (reused, unchanged) | `e2274eed6fb99d402c8c3bca9de4c3fb76de1deb2803dbc9c22e492833d0c1c2` |
+
+All seven registered rules of R4-1 and all fourteen of R4-2 were met (Section 4.8 of the paper; Supplementary Tables S59 and S61). The other analyses added in this revision (`analysis/97`–`102` and `108`–`118`) are numerical checks and post hoc analyses; they are not registered and are marked as such in the paper and the supplement.
+
+
 ## Checking a fingerprint
 
 The files are stored byte for byte (`.gitattributes` turns off line-ending conversion). To recompute the fingerprint of the first *k* lines:

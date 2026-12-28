@@ -1,0 +1,46 @@
+Noise-inflation form of the constant in Theorem 1 (no simulation, no experiment data)
+  claim: kappa = d/dv Phi0(f * phi_v) at v = 0, with Phi0(g) the AUROC under a perfect reference and noise density g
+  Phi0(f * phi_v) = E psi(A, B), A, B iid N(0, v), by 12-point Gauss-Hermite in each variable; D(v) = [Phi0(f * phi_v) - Phi0(f)] / v
+  kappa: one-sided closed form 2 int_0^Delta f'(s) f(Delta - s) ds (symmetric densities; derivation note, section 9)
+  'scaling' = derivative when the variance is raised by rescaling the noise instead of convolving (equal to kappa only for Gaussian noise)
+
+  noise                                        Delta      Phi0       kappa     D(0.02)     D(0.01)  Richardson   R - kappa     scaling
+  Gaussian (SD 1)                               1.00   0.63546   -0.114352   -0.112471   -0.113403   -0.114336   +1.54e-05   -0.114352
+  Gaussian (SD 1)                               2.00   0.85507   -0.174906   -0.173602   -0.174253   -0.174905   +8.52e-07   -0.174906
+  Gaussian (SD 1)                               3.00   0.96668   -0.086174   -0.086726   -0.086454   -0.086182   -7.49e-06   -0.086174
+  Gaussian (SD 0.7)                             1.00   0.73638   -0.339503   -0.330438   -0.334914   -0.339389   +1.14e-04   -0.339503
+  Gaussian (SD 0.7)                             2.00   0.95759   -0.204441   -0.206104   -0.205306   -0.204508   -6.74e-05   -0.204441
+  Gaussian (SD 0.7)                             3.00   0.99756   -0.024943   -0.026522   -0.025730   -0.024938   +5.18e-06   -0.024943
+  t3 (variance 3)                               1.00   0.61049   -0.104357   -0.102110   -0.103220   -0.104331   +2.57e-05   -0.030093
+  t3 (variance 3)                               2.00   0.78342   -0.125856   -0.125189   -0.125524   -0.125860   -3.77e-06   -0.048374
+  t3 (variance 3)                               3.00   0.89188   -0.072022   -0.072233   -0.072129   -0.072024   -1.84e-06   -0.037845
+  Laplace (variance 1)                          1.00   0.70653   -0.343819   -0.319057   -0.326248   -0.333439   +1.04e-02   -0.121558
+  Laplace (variance 1)                          2.00   0.88686   -0.167176   -0.162850   -0.163746   -0.164642   +2.53e-03   -0.118212
+  Laplace (variance 1)                          3.00   0.96233   -0.060965   -0.060325   -0.060336   -0.060346   +6.19e-04   -0.064663
+  logistic (variance 1)                         1.00   0.66041   -0.182033   -0.177736   -0.179859   -0.181982   +5.07e-05   -0.124172
+  logistic (variance 1)                         2.00   0.87131   -0.176274   -0.175772   -0.176031   -0.176289   -1.49e-05   -0.149669
+  logistic (variance 1)                         3.00   0.96447   -0.069736   -0.070475   -0.070108   -0.069740   -3.78e-06   -0.073920
+  contaminated normal 0.9 N(0,1) + 0.1 N(0,9)   1.00   0.61864   -0.096838   -0.095263   -0.096044   -0.096825   +1.28e-05   -0.056000
+  contaminated normal 0.9 N(0,1) + 0.1 N(0,9)   2.00   0.81624   -0.150949   -0.149822   -0.150385   -0.150948   +9.77e-07   -0.090503
+  contaminated normal 0.9 N(0,1) + 0.1 N(0,9)   3.00   0.92697   -0.079880   -0.080282   -0.080084   -0.079886   -5.94e-06   -0.054421
+  bimodal 0.5 N(2,1) + 0.5 N(-2,1)              1.00   0.50436   +0.009413   +0.009410   +0.009412   +0.009414   +9.16e-07   -0.001156
+  bimodal 0.5 N(2,1) + 0.5 N(-2,1)              2.65   0.57977   +0.045707   +0.044939   +0.045321   +0.045702   -4.43e-06   -0.024450
+  bimodal 0.5 N(2,1) + 0.5 N(-2,1)              4.00   0.74883   -0.005167   -0.005296   -0.005231   -0.005167   -5.80e-08   -0.057188
+
+  largest |Richardson - kappa| = 1.04e-02 (all rows), 1.14e-04 (rows other than Laplace, whose density has a kink at 0)
+
+Gaussian noise: closed forms
+  Phi0 = 1/2 + 1/2 erf(Delta / (2 sigma))^2,  dPhi0/dsigma^2 = -Delta / (2 sqrt(pi) sigma^3) * exp(-Delta^2 / (4 sigma^2)) * erf(Delta / (2 sigma))
+  sigma 0.7  Delta 0.5   Phi0 0.574689 (closed 0.574689)   kappa -0.139901   dPhi0/dsigma^2 -0.139901
+  sigma 0.7  Delta 1.0   Phi0 0.736382 (closed 0.736382)   kappa -0.339503   dPhi0/dsigma^2 -0.339503
+  sigma 0.7  Delta 2.0   Phi0 0.957588 (closed 0.957588)   kappa -0.204441   dPhi0/dsigma^2 -0.204441
+  sigma 0.7  Delta 3.0   Phi0 0.997561 (closed 0.997561)   kappa -0.024943   dPhi0/dsigma^2 -0.024943
+  sigma 1.0  Delta 0.5   Phi0 0.538178 (closed 0.538178)   kappa -0.036614   dPhi0/dsigma^2 -0.036614
+  sigma 1.0  Delta 1.0   Phi0 0.635460 (closed 0.635460)   kappa -0.114352   dPhi0/dsigma^2 -0.114352
+  sigma 1.0  Delta 2.0   Phi0 0.855072 (closed 0.855072)   kappa -0.174906   dPhi0/dsigma^2 -0.174906
+  sigma 1.0  Delta 3.0   Phi0 0.966680 (closed 0.966680)   kappa -0.086174   dPhi0/dsigma^2 -0.086174
+  sigma 1.5  Delta 0.5   Phi0 0.517361 (closed 0.517361)   kappa -0.007574   dPhi0/dsigma^2 -0.007574
+  sigma 1.5  Delta 1.0   Phi0 0.565757 (closed 0.565757)   kappa -0.027124   dPhi0/dsigma^2 -0.027124
+  sigma 1.5  Delta 2.0   Phi0 0.714003 (closed 0.714003)   kappa -0.070122   dPhi0/dsigma^2 -0.070122
+  sigma 1.5  Delta 3.0   Phi0 0.855072 (closed 0.855072)   kappa -0.077736   dPhi0/dsigma^2 -0.077736
+  largest difference between the closed forms and the integrals = 2.2e-16

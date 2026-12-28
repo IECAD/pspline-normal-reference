@@ -1,0 +1,106 @@
+D6, cap 50: what the Huber fits that do not stop by tolerance do (post hoc diagnostic added to E1)
+  Huber fits traced: 3840; not stopped by tolerance (maximum weight change < 1e-3): 807
+  check against the E1 log (d6_fits.csv, cap 50), 3840 fits in the same order: iterations equal in 3840; last weight change bitwise equal in 197; lambda bitwise equal in 3392; max |distance from the iteration-5 surface - logged value| = 8.9e-16 m
+  check against d6_metrics.csv (cap 50, SD evaluation): 2880 of 2880 rows matched; max |AUC-PR difference| = 9.7e-17
+
+  (1) classification of the fits not stopped at iteration 50, by what the surface does (first matching class)
+      settled: last one-iteration change of the surface <= 1 mm;  period p: the surface equals the one p iterations earlier
+      (within 10 % of the last step), smallest p in 2..8;  decreasing: median step of iterations 41-50 at most half that of 31-40
+      cls                  decreasing  irregular  periodic (p = 2..8)  settled (step <= 1 mm)  all
+      group                                                                                       
+      PS1H, full training           0          0                    1                       1    2
+      PS1H, training 1/10           7         23                   25                      15   70
+      PSH, full training            8         14                   14                      15   51
+      PSH, training 1/10          129        318                  108                     129  684
+      all                         144        355                  148                     160  807
+      periods among the periodic fits: {'period 2': 58, 'period 3': 22, 'period 4': 20, 'period 5': 15, 'period 6': 16, 'period 7': 8, 'period 8': 9}
+
+  (2) size of the movement (m; median / 95% / max): last one-iteration step, the same on cells with training observations,
+      and the distance from the iteration-5 surface
+      decreasing               fits  144   step 0.0071 / 0.1684 / 2.3302   observed cells 0.0060 / 0.1212 / 2.0814   from iteration 5 0.3545 / 2.0515 / 11.8556
+      irregular                fits  355   step 0.0168 / 0.2289 / 1.9508   observed cells 0.0147 / 0.1765 / 0.6241   from iteration 5 0.3415 / 2.3847 / 9.8590
+      periodic (p = 2..8)      fits  148   step 0.0486 / 3.6360 / 8.8491   observed cells 0.0380 / 3.0994 / 8.8491   from iteration 5 0.1673 / 3.5746 / 8.4541
+      settled (step <= 1 mm)   fits  160   step 0.0002 / 0.0009 / 0.0010   observed cells 0.0002 / 0.0009 / 0.0010   from iteration 5 0.2160 / 1.3849 / 3.6652
+      stopped by tolerance     fits 3033   step 0.0001 / 0.0018 / 9.6346   observed cells 0.0001 / 0.0011 / 9.6346   from iteration 5 0.0310 / 0.9800 / 18.6983
+      share of the not-stopped fits whose last step is <= 1 mm / <= 1 cm / > 10 cm: 0.198 / 0.504 / 0.134
+
+  (3) the smoothing parameter in the last ten iterations: log10(max lambda / min lambda); share above 1 (a factor of ten) and above 3;
+      share with lambda at the upper bound 1e+08 at some point of the last ten iterations
+      not stopped                              fits  807   swing median / 95% / max 4.80 / 6.90 / 8.44   > 1: 0.786   > 3: 0.751   at the bound: 0.389
+      stopped by tolerance (>= 10 iterations)  fits 2377   swing median / 95% / max 4.79 / 6.63 / 9.55   > 1: 0.772   > 3: 0.738   at the bound: 0.485
+      not stopped, PS1H, full training      fits    2   swing 5.12 / 5.22 / 5.23   > 1: 1.000   > 3: 1.000
+      not stopped, PS1H, training 1/10      fits   70   swing 3.65 / 6.26 / 6.69   > 1: 0.600   > 3: 0.557
+      not stopped, PSH, full training       fits   51   swing 5.72 / 6.67 / 6.73   > 1: 0.863   > 3: 0.824
+      not stopped, PSH, training 1/10       fits  684   swing 4.84 / 6.94 / 8.44   > 1: 0.798   > 3: 0.765
+      lambda at the end, median (all fits by group): {'PS1H, full training': 2839611.9, 'PS1H, training 1/10': 682477.9, 'PSH, full training': 54573904.9, 'PSH, training 1/10': 167044.7}
+
+  (4) the cell that moves most between the last two iterations (fits not stopped)
+      training observations in that cell: {'one': 300, 'none': 268, 'two': 209, 'three or more': 30};  share of empty cells in the fit (median): 0.556 (stopped fits: 0.531)
+      cells with two or more observations: 239; range of the observations in the cell (m): 1.3841 / 9.5238 / 13.5451; share with range > 0.1 / 1 m: 0.841 / 0.548
+      smallest weight of the cell's observations, last / previous iteration (median): 0.702 / 0.684; share where one is below 0.5 and the other above 0.9: 0.004
+      smallest finite row scale in the fit (m), not stopped: 0.0069 / 0.0148 / 0.0401;  stopped: 0.0104 / 0.0179 / 0.0696
+      share of fits with a row scale below 1 mm: not stopped 0.388, stopped 0.083
+
+  (5) example trajectories (first fit of each class): iteration, maximum weight change, lambda, step (m), distance to two iterations back (m)
+      settled (step <= 1 mm) - scan 1, fit 22, PSH, full training
+        it  1  change 9.949e-01  lambda       2674  step nan  two back nan
+        it  2  change 9.848e-01  lambda      1e+08  step 0.71292  two back nan
+        it  3  change 8.953e-01  lambda  6.952e+04  step 0.23268  two back 0.74627
+        it  5  change 9.065e-01  lambda      1e+08  step 0.01969  two back 0.09737
+        it 10  change 4.448e-01  lambda      1e+08  step 0.00001  two back 0.00002
+        it 20  change 3.296e-01  lambda      1e+08  step 0.00001  two back 0.00002
+        it 30  change 3.956e-02  lambda      1e+08  step 0.00004  two back 0.00001
+        it 40  change 4.705e-01  lambda      1e+08  step 0.00001  two back 0.00002
+        it 45  change 5.606e-02  lambda      1e+08  step 0.00003  two back 0.00001
+        it 46  change 4.598e-01  lambda      1e+08  step 0.00001  two back 0.00002
+        it 47  change 3.271e-01  lambda      1e+08  step 0.00003  two back 0.00003
+        it 48  change 1.327e-01  lambda      1e+08  step 0.00003  two back 0.00001
+        it 49  change 4.354e-01  lambda      1e+08  step 0.00001  two back 0.00003
+        it 50  change 3.450e-01  lambda      1e+08  step 0.00003  two back 0.00003
+      period 2 - scan 1, fit 89, PSH, training 1/10
+        it  1  change 9.834e-01  lambda       1335  step nan  two back nan
+        it  2  change 7.952e-01  lambda      1e+08  step 1.02702  two back nan
+        it  3  change 6.742e-01  lambda      1e+08  step 0.56429  two back 1.58758
+        it  5  change 9.022e-02  lambda       4130  step 0.15732  two back 0.47838
+        it 10  change 9.183e-02  lambda    5.5e+04  step 0.00428  two back 0.02264
+        it 20  change 9.501e-02  lambda  4.704e+05  step 0.01445  two back 0.00072
+        it 30  change 3.102e-02  lambda  1.871e+04  step 0.00065  two back 0.00897
+        it 40  change 1.113e-01  lambda      52.28  step 0.02324  two back 0.03530
+        it 45  change 3.646e-01  lambda      2.291  step 0.14124  two back 0.14066
+        it 46  change 2.679e-01  lambda       52.3  step 0.09348  two back 0.04776
+        it 47  change 2.132e-01  lambda       8486  step 0.04743  two back 0.14091
+        it 48  change 5.188e-02  lambda  3.835e+05  step 0.00146  two back 0.04775
+        it 49  change 1.015e-01  lambda      174.6  step 0.01414  two back 0.01382
+        it 50  change 9.297e-02  lambda  2.543e+05  step 0.01414  two back 0.00071
+      decreasing - scan 1, fit 82, PSH, training 1/10
+        it  1  change 9.890e-01  lambda       5819  step nan  two back nan
+        it  2  change 6.992e-01  lambda  5.318e+06  step 1.77094  two back nan
+        it  3  change 8.903e-01  lambda      1e+08  step 0.42023  two back 1.99442
+        it  5  change 3.398e-01  lambda      1e+08  step 0.25451  two back 0.56369
+        it 10  change 2.071e-01  lambda      36.35  step 0.09888  two back 0.09900
+        it 20  change 4.563e-02  lambda  1.604e+05  step 0.01412  two back 0.01411
+        it 30  change 2.503e-01  lambda      308.3  step 0.07263  two back 0.05976
+        it 40  change 1.245e-01  lambda      355.8  step 0.01844  two back 0.07295
+        it 45  change 2.601e-03  lambda  1.169e+06  step 0.00042  two back 0.00087
+        it 46  change 2.593e-03  lambda  2.057e+04  step 0.00045  two back 0.00087
+        it 47  change 2.586e-03  lambda  2.058e+04  step 0.00043  two back 0.00088
+        it 48  change 2.578e-03  lambda  2.058e+04  step 0.00043  two back 0.00086
+        it 49  change 1.612e-01  lambda      35.99  step 0.09937  two back 0.09937
+        it 50  change 1.687e-01  lambda  8.383e+04  step 0.06778  two back 0.03583
+      irregular - scan 1, fit 24, PSH, full training
+        it  1  change 9.896e-01  lambda      590.1  step nan  two back nan
+        it  2  change 8.646e-01  lambda      1e+08  step 1.02962  two back nan
+        it  3  change 7.804e-01  lambda      1e+08  step 0.29483  two back 1.11073
+        it  5  change 2.939e-01  lambda       4575  step 0.02354  two back 0.10662
+        it 10  change 2.054e-01  lambda      37.67  step 0.04499  two back 0.04391
+        it 20  change 1.406e-01  lambda      377.7  step 0.03654  two back 0.03664
+        it 30  change 1.112e-01  lambda  4.739e+06  step 0.01386  two back 0.04276
+        it 40  change 6.875e-03  lambda  4.296e+05  step 0.00082  two back 0.00334
+        it 45  change 3.096e-03  lambda      1e+08  step 0.04354  two back 0.04354
+        it 46  change 1.829e-02  lambda       4589  step 0.04354  two back 0.00171
+        it 47  change 1.966e-01  lambda      37.61  step 0.04376  two back 0.04504
+        it 48  change 2.012e-01  lambda  1.526e+07  step 0.04697  two back 0.00321
+        it 49  change 3.153e-02  lambda  4.348e+05  step 0.00320  two back 0.04531
+        it 50  change 5.650e-03  lambda  4.683e+07  step 0.00848  two back 0.00905
+
+finished in 138 s

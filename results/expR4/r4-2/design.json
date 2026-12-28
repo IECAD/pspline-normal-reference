@@ -1,0 +1,194 @@
+[
+ {
+  "id": 200,
+  "cfg": {
+   "N": 10,
+   "L": "L1",
+   "noise": "AR@0.3",
+   "miss": "MCAR",
+   "r": 0.0,
+   "p": 0.0,
+   "atype": "mix",
+   "mag": 2.0
+  },
+  "tags": [
+   "D"
+  ]
+ },
+ {
+  "id": 201,
+  "cfg": {
+   "N": 10,
+   "L": "L1",
+   "noise": "AR@0.6",
+   "miss": "MCAR",
+   "r": 0.0,
+   "p": 0.0,
+   "atype": "mix",
+   "mag": 2.0
+  },
+  "tags": [
+   "D"
+  ]
+ },
+ {
+  "id": 202,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "AR@0.3",
+   "miss": "MCAR",
+   "r": 0.5,
+   "p": 0.0,
+   "atype": "mix",
+   "mag": 2.0
+  },
+  "tags": [
+   "D"
+  ]
+ },
+ {
+  "id": 203,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "AR@0.6",
+   "miss": "MCAR",
+   "r": 0.5,
+   "p": 0.0,
+   "atype": "mix",
+   "mag": 2.0
+  },
+  "tags": [
+   "D"
+  ]
+ },
+ {
+  "id": 204,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "G",
+   "miss": "END",
+   "r": 1.0,
+   "p": 0.0,
+   "atype": "spike1@U",
+   "mag": 1.0
+  },
+  "tags": [
+   "E"
+  ]
+ },
+ {
+  "id": 205,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "G",
+   "miss": "END",
+   "r": 1.0,
+   "p": 0.0,
+   "atype": "spike1@END",
+   "mag": 1.0
+  },
+  "tags": [
+   "E"
+  ]
+ },
+ {
+  "id": 206,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "G",
+   "miss": "END",
+   "r": 1.0,
+   "p": 0.0,
+   "atype": "spike1@FRONT",
+   "mag": 1.0
+  },
+  "tags": [
+   "E"
+  ]
+ },
+ {
+  "id": 207,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "G",
+   "miss": "END",
+   "r": 1.0,
+   "p": 0.0,
+   "atype": "spike1@U",
+   "mag": 3.0
+  },
+  "tags": [
+   "E"
+  ]
+ },
+ {
+  "id": 208,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "G",
+   "miss": "END",
+   "r": 1.0,
+   "p": 0.0,
+   "atype": "spike1@END",
+   "mag": 3.0
+  },
+  "tags": [
+   "E"
+  ]
+ },
+ {
+  "id": 209,
+  "cfg": {
+   "N": 5,
+   "L": "L1",
+   "noise": "G",
+   "miss": "END",
+   "r": 1.0,
+   "p": 0.0,
+   "atype": "spike1@FRONT",
+   "mag": 3.0
+  },
+  "tags": [
+   "E"
+  ]
+ },
+ {
+  "id": 210,
+  "cfg": {
+   "N": 10,
+   "L": "L1",
+   "noise": "HET@2",
+   "miss": "MCAR",
+   "r": 0.0,
+   "p": 0.0,
+   "atype": "spike",
+   "mag": 2.0
+  },
+  "tags": [
+   "F"
+  ]
+ },
+ {
+  "id": 211,
+  "cfg": {
+   "N": 10,
+   "L": "L1",
+   "noise": "HET@2",
+   "miss": "MCAR",
+   "r": 0.0,
+   "p": 0.0,
+   "atype": "shift",
+   "mag": 2.0
+  },
+  "tags": [
+   "F"
+  ]
+ }
+]

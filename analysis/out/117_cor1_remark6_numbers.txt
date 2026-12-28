@@ -1,0 +1,118 @@
+Corollary 1 and Remark 6 (draft_v12, Section 3.6): numbers and numerical checks
+==============================================================================================================
+1. REML-selected lambda: median over replicates of lam_med (results/expR1/sim/metrics.csv)
+   selection: ref = PS, miss = MCAR, r = 0, noise = G, p = 0, atype = mix, mag = 2
+   profile L0  windows 10  replicates 100  median 1.18609e+07   quartiles 389269 - 1.35343e+07
+   profile L1  windows  3  replicates 100  median 1.01603   quartiles 0.928403 - 1.13612
+   profile L1  windows  5  replicates 100  median 1.07517   quartiles 0.979725 - 1.14169
+   profile L1  windows 10  replicates 100  median 1.17097   quartiles 1.09233 - 1.25425
+   profile L1  windows 20  replicates 100  median 1.27918   quartiles 1.20717 - 1.34348
+   profile L2  windows 10  replicates 100  median 0.105433   quartiles 0.0935625 - 0.122107
+==============================================================================================================
+2-3. normal curves of the simulation (200000 per profile and seed), sigma = 1, fully observed row with equal counts c = windows
+     C_bias = lambda theta'P theta / 4;  ratio = beta_ref^2 / ((1 - 1/T) / c);  bound/actual = [lambda theta'P theta / (4 c T)] / mean_t b_t^2
+   seed 3
+     profile L1: mean Var_t(m) = 2.1801;  mean roughness theta'P theta = 3.9138
+       windows  3  lambda 1.0160:  C_bias mean   0.994 (median   0.994, 5-95 % 0.455-1.535)   ratio mean   3.67 % (median   3.67 %, 5-95 % 1.68-5.66 %)   bound/actual   2.46
+       windows  5  lambda 1.0752:  C_bias mean   1.052 (median   1.052, 5-95 % 0.482-1.624)   ratio mean   3.19 % (median   3.17 %, 5-95 % 1.42-5.19 %)   bound/actual   3.00
+       windows 10  lambda 1.1710:  C_bias mean   1.146 (median   1.146, 5-95 % 0.525-1.769)   ratio mean   2.63 % (median   2.53 %, 5-95 % 1.05-4.72 %)   bound/actual   3.97
+       windows 20  lambda 1.2792:  C_bias mean   1.252 (median   1.252, 5-95 % 0.573-1.932)   ratio mean   2.17 % (median   1.98 %, 5-95 % 0.76-4.25 %)   bound/actual   5.24
+     profile L2: mean Var_t(m) = 2.1837;  mean roughness theta'P theta = 749.1180
+       windows 10  lambda 0.1054:  C_bias mean  19.745 (median  17.010, 5-95 % 5.680-41.367)   ratio mean  32.78 % (median  31.93 %, 5-95 % 15.72-52.03 %)   bound/actual   5.48
+   seed 4
+     profile L1: mean Var_t(m) = 2.1837;  mean roughness theta'P theta = 3.9200
+       windows  3  lambda 1.0160:  C_bias mean   0.996 (median   0.997, 5-95 % 0.455-1.534)   ratio mean   3.68 % (median   3.68 %, 5-95 % 1.68-5.66 %)   bound/actual   2.46
+       windows  5  lambda 1.0752:  C_bias mean   1.054 (median   1.055, 5-95 % 0.482-1.624)   ratio mean   3.19 % (median   3.17 %, 5-95 % 1.42-5.18 %)   bound/actual   3.00
+       windows 10  lambda 1.1710:  C_bias mean   1.148 (median   1.149, 5-95 % 0.525-1.768)   ratio mean   2.63 % (median   2.54 %, 5-95 % 1.05-4.71 %)   bound/actual   3.97
+       windows 20  lambda 1.2792:  C_bias mean   1.254 (median   1.256, 5-95 % 0.573-1.932)   ratio mean   2.17 % (median   1.98 %, 5-95 % 0.76-4.24 %)   bound/actual   5.24
+     profile L2: mean Var_t(m) = 2.1817;  mean roughness theta'P theta = 747.1391
+       windows 10  lambda 0.1054:  C_bias mean  19.693 (median  16.921, 5-95 % 5.654-41.426)   ratio mean  32.80 % (median  31.89 %, 5-95 % 15.69-52.05 %)   bound/actual   5.46
+==============================================================================================================
+4. P-spline, (H2) on random patterns: c_t Var(mhat_t)/sigma^2 at observed steps, and sum_t c_t b_t^2 / ((lambda/4) theta'P theta)
+   counts c_t ~ Binomial(c, 1 - r) independently; patterns with fewer than 2 observed steps are skipped (A2 with d = 2)
+   lambda    0.001:  max c_t Var(mhat_t) = 0.999972   max sum c_t b_t^2 / ((lambda/4) theta'P theta) = 0.896609
+   lambda     0.01:  max c_t Var(mhat_t) = 0.999610   max sum c_t b_t^2 / ((lambda/4) theta'P theta) = 0.930885
+   lambda      0.1:  max c_t Var(mhat_t) = 0.996172   max sum c_t b_t^2 / ((lambda/4) theta'P theta) = 0.863693
+   lambda        1:  max c_t Var(mhat_t) = 0.974046   max sum c_t b_t^2 / ((lambda/4) theta'P theta) = 0.959492
+   lambda       10:  max c_t Var(mhat_t) = 0.904737   max sum c_t b_t^2 / ((lambda/4) theta'P theta) = 0.978188
+   lambda      100:  max c_t Var(mhat_t) = 0.976191   max sum c_t b_t^2 / ((lambda/4) theta'P theta) = 0.636601
+   lambda    10000:  max c_t Var(mhat_t) = 0.811404   max sum c_t b_t^2 / ((lambda/4) theta'P theta) = 0.025170
+   patterns used 14700 (empty steps in total 19516), curves 200;  largest ratios: variance 0.999972, bias 0.978188
+==============================================================================================================
+5. unit fill with a fixed fill value: exact formula against sampled patterns (200000 rows per case, noise integrated out), sigma = 1
+   new = (1 - 1/T){nu_c + p(1 - p)(g^2 + Var_t(m))} + p^2 Var_t(m), p = r^c  (draft_v12, Proof of Corollary 1)
+   v11 formula = (1 - 1/T)/c + p g^2  (Corollary 1 of draft_v11 with a_ref = 1 - 1/T, b_ref = g^2, beta_ref = 0)
+   profile                           g   c    r    sampled       se        new  (MC-new)/se  v11 formula  v11/MC
+   flat                            0.0   3  0.5    0.55390  0.00020    0.55382         0.40      0.30556   0.552
+   flat                            0.0   5  0.7    0.51879  0.00022    0.51899        -0.92      0.18333   0.353
+   flat                            1.0   3  0.5    0.65410  0.00015    0.65408         0.11      0.43056   0.658
+   flat                            1.0   5  0.7    0.64701  0.00016    0.64716        -0.99      0.35140   0.543
+   flat                            2.0   3  0.5    0.95461  0.00049    0.95486        -0.52      0.80556   0.844
+   flat                            2.0   5  0.7    1.03140  0.00048    1.03167        -0.56      0.85561   0.830
+   sine amp 2, phase 0.7           0.0   3  0.5    0.78533  0.00042    0.78559        -0.61      0.30556   0.389
+   sine amp 2, phase 0.7           0.0   5  0.7    0.83129  0.00048    0.83183        -1.13      0.18333   0.221
+   sine amp 2, phase 0.7           1.0   3  0.5    0.88542  0.00072    0.88585        -0.60      0.43056   0.486
+   sine amp 2, phase 0.7           1.0   5  0.7    0.96035  0.00079    0.96000         0.44      0.35140   0.366
+   sine amp 2, phase 0.7           2.0   3  0.5    1.18778  0.00135    1.18663         0.85      0.80556   0.678
+   sine amp 2, phase 0.7           2.0   5  0.7    1.34504  0.00145    1.34451         0.37      0.85561   0.636
+   sine amp 1 + 3 cycles amp 0.5   0.0   3  0.5    0.62643  0.00017    0.62625         1.08      0.30556   0.488
+   sine amp 1 + 3 cycles amp 0.5   0.0   5  0.7    0.61664  0.00018    0.61675        -0.60      0.18333   0.297
+   sine amp 1 + 3 cycles amp 0.5   1.0   3  0.5    0.72669  0.00035    0.72651         0.53      0.43056   0.592
+   sine amp 1 + 3 cycles amp 0.5   1.0   5  0.7    0.74512  0.00038    0.74492         0.51      0.35140   0.472
+   sine amp 1 + 3 cycles amp 0.5   2.0   3  0.5    1.02755  0.00082    1.02729         0.32      0.80556   0.784
+   sine amp 1 + 3 cycles amp 0.5   2.0   5  0.7    1.13001  0.00086    1.12944         0.66      0.85561   0.757
+   linear trend -1.5..1.5          0.0   3  0.5    0.65636  0.00022    0.65654        -0.79      0.30556   0.466
+   linear trend -1.5..1.5          0.0   5  0.7    0.65774  0.00024    0.65764         0.44      0.18333   0.279
+   linear trend -1.5..1.5          1.0   3  0.5    0.75748  0.00044    0.75680         1.55      0.43056   0.568
+   linear trend -1.5..1.5          1.0   5  0.7    0.78543  0.00047    0.78581        -0.80      0.35140   0.447
+   linear trend -1.5..1.5          2.0   3  0.5    1.05865  0.00094    1.05758         1.14      0.80556   0.761
+   linear trend -1.5..1.5          2.0   5  0.7    1.16923  0.00100    1.17032        -1.09      0.85561   0.732
+   largest |sampled - new| / se over 72 cases: 2.31
+==============================================================================================================
+6. inequalities used for the bound of item 1 (exact binomial sums)
+   max nu_c / (2/((1-r)c)) = 0.638041;   max c r^c / (1/(e ln(1/r))) = 0.999987
+   conditional on A2 (3564 cases, T in 4, 8, 12, 24 and d in 1, 2, 3):  max P(c_t = 0 | A2) / r^c = 1.000000;  max E[1/c_t; c_t >= 1 | A2] / E[1/c_t | c_t >= 1] = 1.000000
+==============================================================================================================
+7. unit fill at the level of the simulation generator (12 nodes x 4 rows, level SD 2, curve = 2 f + 0.6 b; unit-level centre estimated from the training data; 2000 units per case)
+   E V_e by brute force against the formula with each row's own g and Var_t(m) (fill value treated as fixed)
+   L1 windows  5 r 0.5:  brute force 0.5893   formula 0.5884 (-0.14%)   with g^2 only 0.5258 (-10.76%)   | mean g^2 3.688, mean Var_t(m) 2.180, sum 5.868; mean squared error at empty cells 5.957
+   L1 windows  3 r 0.7:  brute force 1.9798   formula 1.9725 (-0.37%)   with g^2 only 1.2656 (-36.07%)   | mean g^2 3.711, mean Var_t(m) 2.180, sum 5.891; mean squared error at empty cells 5.972
+   L1 windows 10 r 0.7:  brute force 0.5229   formula 0.5209 (-0.39%)   with g^2 only 0.4642 (-11.24%)   | mean g^2 3.694, mean Var_t(m) 2.185, sum 5.879; mean squared error at empty cells 5.940
+   L0 windows  5 r 0.7:  brute force 0.9976   formula 0.9928 (-0.48%)   with g^2 only 0.9928 (-0.48%)   | mean g^2 3.697, mean Var_t(m) 0.000, sum 3.697; mean squared error at empty cells 3.749
+   L2 windows 10 r 0.7:  brute force 0.5222   formula 0.5200 (-0.42%)   with g^2 only 0.4634 (-11.26%)   | mean g^2 3.663, mean Var_t(m) 2.179, sum 5.842; mean squared error at empty cells 5.934
+   generator value: E g^2 = NODE_SD^2 (1 - 1/M) = 3.6667
+   stored simulation output: rmse_empty of the cell mean with unit fill (CG), Gaussian noise, random loss, replicates with empty fraction >= 0.02
+   expR1 L0 windows 10 r 0.7 mix size 2: replicates 83, empty fraction 0.0299, mean squared error at empty cells 3.742 (root 1.935)
+   expR1 L1 windows  3 r 0.3 mix size 2: replicates 77, empty fraction 0.0285, mean squared error at empty cells 5.538 (root 2.353)
+   expR1 L1 windows  3 r 0.5 mix size 2: replicates 100, empty fraction 0.1257, mean squared error at empty cells 5.967 (root 2.443)
+   expR1 L1 windows  3 r 0.7 mix size 2: replicates 100, empty fraction 0.3439, mean squared error at empty cells 5.910 (root 2.431)
+   expR1 L1 windows  5 r 0.5 mix size 2: replicates 95, empty fraction 0.0318, mean squared error at empty cells 5.866 (root 2.422)
+   expR1 L1 windows  5 r 0.7 mix size 2: replicates 100, empty fraction 0.1651, mean squared error at empty cells 6.033 (root 2.456)
+   expR1 L1 windows 10 r 0.7 mix size 2: replicates 96, empty fraction 0.0301, mean squared error at empty cells 5.996 (root 2.449)
+   expR1 L2 windows 10 r 0.7 mix size 2: replicates 85, empty fraction 0.0302, mean squared error at empty cells 6.177 (root 2.485)
+   expR3 L1 windows  5 r 0.5 drift size 1: replicates 95, empty fraction 0.0314, mean squared error at empty cells 6.094 (root 2.469)
+   expR3 L1 windows  5 r 0.5 drift size 3: replicates 93, empty fraction 0.0333, mean squared error at empty cells 5.916 (root 2.432)
+   expR3 L1 windows  5 r 0.5 shift size 1: replicates 97, empty fraction 0.0328, mean squared error at empty cells 5.898 (root 2.429)
+   expR3 L1 windows  5 r 0.5 shift size 3: replicates 96, empty fraction 0.0320, mean squared error at empty cells 5.768 (root 2.402)
+   expR3 L1 windows  5 r 0.5 spike size 1: replicates 92, empty fraction 0.0333, mean squared error at empty cells 6.138 (root 2.478)
+   expR3 L1 windows  5 r 0.5 spike size 3: replicates 92, empty fraction 0.0325, mean squared error at empty cells 6.070 (root 2.464)
+==============================================================================================================
+Values written in the manuscript (Remark 6) against the values above
+   ok    median lambda, smooth profile, 3 windows: 1.0160 -> manuscript 1.02
+   ok    median lambda, smooth profile, 5 windows: 1.0752 -> manuscript 1.08
+   ok    median lambda, smooth profile, 10 windows: 1.1710 -> manuscript 1.17
+   ok    median lambda, smooth profile, 20 windows: 1.2792 -> manuscript 1.28
+   ok    median lambda, flat profile, 10 windows: 1.19e+07 -> manuscript 'above 10^7'
+   ok    median lambda, rough profile, 10 windows: 0.1054 -> manuscript 0.105
+   ok    beta_ref^2 ratio, L1, 3 windows: 3.67 %, 3.68 % (two seeds) -> manuscript 3.7 %
+   ok    beta_ref^2 ratio, L1, 5 windows: 3.19 %, 3.19 % (two seeds) -> manuscript 3.2 %
+   ok    beta_ref^2 ratio, L1, 10 windows: 2.63 %, 2.63 % (two seeds) -> manuscript 2.6 %
+   ok    beta_ref^2 ratio, L1, 20 windows: 2.17 %, 2.17 % (two seeds) -> manuscript 2.2 %
+   ok    beta_ref^2 ratio, L2, 10 windows: 32.78 %, 32.80 % (two seeds) -> manuscript 33 %
+   ok    C_bias, smooth profile: 0.99-1.25 over 3-20 windows -> manuscript 'about 1'
+   ok    C_bias, rough profile, 10 windows: 19.7-19.7 -> manuscript 'about 20'
+   ok    (H2) for the P-spline on random patterns: largest ratios 0.999972 (variance), 0.978188 (bias) -> at most 1
+   ok    unit fill, exact formula: largest |sampled - formula| / se = 2.31
+   ok    inequalities of the bound: largest ratio 1.000000 -> at most 1
+
+ALL CHECKS PASSED: True   time 9 s

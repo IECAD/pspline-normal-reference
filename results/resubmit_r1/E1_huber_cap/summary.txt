@@ -1,0 +1,194 @@
+Sensitivity of the Huber results to the outer-iteration cap (post hoc; registered values are those of cap 5)
+caps: 5, 10, 20, 50; tolerance on the maximum weight change 1e-3; delta 1.345
+
+== Remark 4: synthetic check (analysis/61 data; seeds 0-4 are the runs in the manuscript, 0-199 the extension)
+  seeds  cap   RMSE PS   RMSE PSH  ratio   iterations (min/median/max)  stopped by tolerance  mean weight   lambda PSH (min-max)   lambda PS (min-max)
+  0-4      5   0.0914    0.0202     4.5     5 /  5.0 /  5              0.000                 0.902         0.251-0.598            1.52-5.01
+  0-4     10   0.0914    0.0202     4.5     7 /  7.0 /  7              1.000                 0.902         0.251-0.598            1.52-5.01
+  0-4     20   0.0914    0.0202     4.5     7 /  7.0 /  7              1.000                 0.902         0.251-0.598            1.52-5.01
+  0-4     50   0.0914    0.0202     4.5     7 /  7.0 /  7              1.000                 0.902         0.251-0.598            1.52-5.01
+  0-199    5   0.0862    0.0209     4.1     5 /  5.0 /  5              0.000                 0.907         0.189-0.816            1.17-6.85
+  0-199   10   0.0862    0.0209     4.1     6 /  7.0 /  9              1.000                 0.907         0.188-0.815            1.17-6.85
+  0-199   20   0.0862    0.0209     4.1     6 /  7.0 /  9              1.000                 0.907         0.188-0.815            1.17-6.85
+  0-199   50   0.0862    0.0209     4.1     6 /  7.0 /  9              1.000                 0.907         0.188-0.815            1.17-6.85
+  per-iteration trace at cap 50, seed 0 (max weight change, lambda, surface change vs previous iteration in MAD units, Huber loss):
+    it  1  9.45e-01  lam 3.0524  dsurf nan  loss 1858.6568
+    it  2  3.96e-01  lam 0.3959  dsurf 1.36e+00  loss 1993.7042
+    it  3  1.40e-01  lam 0.3434  dsurf 2.55e-01  loss 2019.4105
+    it  4  3.71e-02  lam 0.3382  dsurf 4.17e-02  loss 2030.9620
+    it  5  6.21e-03  lam 0.3369  dsurf 7.87e-03  loss 2030.7826
+    it  6  1.07e-03  lam 0.3369  dsurf 1.55e-03  loss 2030.7683
+    it  7  2.99e-04  lam 0.3369  dsurf 3.11e-04  loss 2030.8441
+  Huber loss non-increasing over iterations in all five seeds: False (scale and lambda are re-estimated each iteration)
+  surface at stop minus surface after iteration 5 at cap 50, data units (noise SD 0.1), 200 seeds: max abs median / 95% / max = 0.00025 / 0.00070 / 0.00405;  pooled residual scale median 0.1066
+
+== D6, test split (Tables 11 and 12)
+  reproduction at cap 5 (SD evaluation): 2880 of 2880 stored rows matched
+  reproduction at cap 5 (excluded evaluation): 2880 of 2880 stored rows matched
+  max |stored - recomputed| over AUC-PR and HitRate at cap 5 = 0.0e+00
+  value / contrast                                            cap 5    cap 10   cap 20   cap 50    verdict by cap (tol 0.0171)
+  SD, main: PSH AUC-PR                                      0.1157  0.1157  0.1157  0.1157
+  SD, main: PSH - PS (Table 11)                             +0.0290  +0.0290  +0.0290  +0.0290   win / win / win / win
+  SD, main: PSH - CMI (Table 12)                            +0.0024  +0.0024  +0.0024  +0.0024   tie / tie / tie / tie
+  SD, main: PS1H AUC-PR                                     0.1158  0.1158  0.1158  0.1158
+  SD, main: PS1H - node mean (Table 11)                     +0.0263  +0.0263  +0.0263  +0.0263   win / win / win / win
+  SD, main: PS1H - node median (Table 12)                   +0.0004  +0.0004  +0.0004  +0.0004   tie / tie / tie / tie
+  SD, x3: PSH AUC-PR                                        0.1890  0.1889  0.1889  0.1889
+  SD, x3: PS1H AUC-PR                                       0.1890  0.1890  0.1890  0.1890
+  excluded, main: PSH AUC-PR                                0.6834  0.6820  0.6818  0.6819
+  excluded, main: PSH - PS (Table 11)                       +0.3530  +0.3516  +0.3514  +0.3515   win / win / win / win
+  excluded, main: PSH - CMI (Table 12)                      +0.1482  +0.1468  +0.1466  +0.1468   win / win / win / win
+  excluded, main: PS1H AUC-PR                               0.6876  0.6880  0.6879  0.6879
+  excluded, main: PS1H - node mean (Table 11)               +0.2921  +0.2925  +0.2924  +0.2924   win / win / win / win
+  excluded, main: PS1H - node median (Table 12)             +0.0037  +0.0041  +0.0041  +0.0041   tie / tie / tie / tie
+  excluded, x3: PSH AUC-PR                                  0.9825  0.9822  0.9822  0.9822
+  excluded, x3: PS1H AUC-PR                                 0.9831  0.9832  0.9831  0.9831
+  excluded, main, training 1/10: PS1H AUC-PR                0.3866  0.4071  0.4098  0.4092
+  excluded, main: PS1H HitRate                              0.9047  0.9052  0.9050  0.9051
+  convergence: Huber fits per cap = 5: 7680, 10: 7680, 20: 7680, 50: 7680
+  cap   stopped by tolerance   iterations used: median / 90% / max   max weight change at stop: median / max   surface vs cap 5 (max abs difference / node MAD scale): median / 95% / max
+    5    0.000                    5 /    5 /   5                    2.96e-01 / 1.00e+00                 0.0000 / 0.0000 / 0.0000
+   10    0.237                   10 /   10 /  10                    2.77e-02 / 1.00e+00                 1.5699 / 25.2558 / 518.5245
+   20    0.563                   17 /   20 /  20                    8.85e-04 / 1.00e+00                 1.5759 / 34.6461 / 432.1126
+   50    0.790                   17 /   50 /  50                    7.02e-04 / 1.00e+00                 1.5536 / 38.4374 / 565.1461
+  at cap 50: share of fits needing more than 5 / 10 / 20 iterations = 1.000 / 0.763 / 0.437
+  surface at stop minus surface after iteration 5 (added after the first run); median / 95% / max over fits
+  fit units = rows standardised by their training SD; 'ratio' = max |diff| divided by the pooled residual scale (1.4826 MAD) of the same fit
+  cap   whole surface, max |diff|        RMS diff                       cells with training observations       ratio to residual scale        pooled residual scale, median
+   10   0.0155 / 0.2451 / 3.0437       0.0020 / 0.0278 / 0.4414       0.0150 / 0.2283 / 2.9415               1.58 / 23.67 / 409.91          0.0093
+   20   0.0154 / 0.3455 / 3.6181       0.0020 / 0.0381 / 0.4771       0.0149 / 0.3123 / 3.0176               1.58 / 32.19 / 414.73          0.0092
+   50   0.0153 / 0.3655 / 5.8206       0.0020 / 0.0409 / 0.4771       0.0148 / 0.3529 / 4.5224               1.55 / 34.53 / 636.84          0.0092
+  the same in the original unit (m); one fit unit = 3.58 m (median over fits of the median row scale)
+  cap   whole surface, max |diff|        RMS diff                       cells with training observations       pooled residual scale, median
+   10   0.0563 / 0.8906 / 12.4408      0.0073 / 0.1035 / 1.3974       0.0542 / 0.8380 / 8.8441               0.0329
+   20   0.0572 / 1.2352 / 12.9088      0.0073 / 0.1382 / 1.5106       0.0544 / 1.1676 / 9.5533               0.0328
+   50   0.0572 / 1.3843 / 18.6983      0.0073 / 0.1484 / 1.5106       0.0542 / 1.2841 / 14.5278              0.0327
+  at cap 50: fits not stopped by tolerance = 1614 of 7680
+    surface change in their last iteration, max abs (m): 0.0099 / 0.2747 / 8.8491;  share above 0.01 / 0.1 m: 0.496 / 0.134
+    their distance from the iteration-5 surface, max abs (m): 0.2805 / 2.1388 / 11.8556;  fits stopped by tolerance: 0.0310 / 0.9820 / 18.6983
+    last maximum weight change among them: median 0.053, share above 0.1 = 0.369, share above 0.5 = 0.040
+    observations per fit (median): not stopped 341, stopped 405;  windows per fit (median): 2 vs 2;  fits with a row of zero MAD scale: 0.310 vs 0.279
+  by penalty order and training size: share stopped by tolerance at cap 5 / 10 / 20 / 50; at cap 50 the distance from the iteration-5 surface (m; median / 95% / max), its ratio to the residual scale (median / 95%), iterations used (median)
+    first-order (PS1H)   windows <= 2           fits  2880   0.001 / 0.322 / 0.726 / 0.951   0.0295 / 0.9386 / 9.5533     0.89 / 23.55   13
+    first-order (PS1H)   windows > 2            fits   960   0.000 / 0.567 / 0.933 / 0.996   0.0044 / 0.1164 / 5.3568     0.11 / 2.94   10
+    second-order (PSH)   windows <= 2           fits  2880   0.000 / 0.015 / 0.242 / 0.525   0.2499 / 1.9681 / 12.1337    6.41 / 51.80   44
+    second-order (PSH)   windows > 2            fits   960   0.000 / 0.321 / 0.669 / 0.894   0.0172 / 0.4177 / 18.6983    0.47 / 8.57   14
+
+== HYMN, test split (Table 13)
+  reproduction at cap 5: 480 stored rows matched; max |stored - recomputed| AUC-PR = 0.0e+00
+  value / contrast                                            cap 5    cap 10   cap 20   cap 50    verdict by cap (tol 0.0178)
+  complete, main: PSH AUC-PR                                0.1204  0.1205  0.1205  0.1205
+  complete, main: PS1H AUC-PR                               0.1211  0.1206  0.1205  0.1205
+  complete, main: PSH - PS                                  +0.0071  +0.0072  +0.0072  +0.0072   tie / tie / tie / tie
+  complete, main: PSH - CMI                                 +0.0051  +0.0053  +0.0053  +0.0053   tie / tie / tie / tie
+  complete, main: PS1H - NMed                               +0.0024  +0.0019  +0.0018  +0.0018   tie / tie / tie / tie
+  complete, x3: PSH AUC-PR                                  0.2600  0.2600  0.2600  0.2600
+  complete, x3: PS1H AUC-PR                                 0.2608  0.2603  0.2603  0.2603
+  complete, x3: PSH - PS                                    +0.0270  +0.0270  +0.0270  +0.0270   win / win / win / win
+  complete, x3: PSH - CMI                                   +0.0064  +0.0064  +0.0064  +0.0064   tie / tie / tie / tie
+  complete, x3: PS1H - NMed                                 +0.0016  +0.0011  +0.0011  +0.0011   tie / tie / tie / tie
+  excluded, main: PSH AUC-PR                                0.2226  0.2229  0.2229  0.2229
+  excluded, main: PS1H AUC-PR                               0.2250  0.2243  0.2243  0.2243
+  70 % loss, complete, main: PSH AUC-PR                     0.1170  0.1168  0.1167  0.1167
+  70 % loss, complete, main: PS1H AUC-PR                    0.1191  0.1184  0.1184  0.1184
+  70 % loss, complete, main: PSH - PS                       +0.0052  +0.0050  +0.0049  +0.0049   tie / tie / tie / tie
+  70 % loss, complete, main: PSH - CMI                      +0.0029  +0.0027  +0.0026  +0.0026   tie / tie / tie / tie
+  70 % loss, complete, main: PS1H - NMed                    +0.0005  -0.0002  -0.0003  -0.0003   tie / tie / tie / tie
+  convergence: Huber fits per cap = 5: 384, 10: 384, 20: 384, 50: 384
+  cap   stopped by tolerance   iterations used: median / 90% / max   max weight change at stop: median / max   surface vs cap 5 (max abs difference / node MAD scale): median / 95% / max
+    5    0.029                    5 /    5 /   5                    1.83e-02 / 6.55e-01                 0.0000 / 0.0000 / 0.0000
+   10    0.797                    8 /   10 /  10                    6.17e-04 / 3.60e-01                 0.0109 / 4.3405 / 92.5083
+   20    0.958                    8 /   14 /  20                    5.68e-04 / 2.44e-01                 0.0109 / 5.5612 / 126.2269
+   50    0.987                    8 /   14 /  50                    5.59e-04 / 2.33e-01                 0.0109 / 6.7771 / 126.2269
+  at cap 50: share of fits needing more than 5 / 10 / 20 iterations = 0.971 / 0.203 / 0.042
+  surface at stop minus surface after iteration 5 (added after the first run); median / 95% / max over fits
+  fit units = rows standardised by their training SD; 'ratio' = max |diff| divided by the pooled residual scale (1.4826 MAD) of the same fit
+  cap   whole surface, max |diff|        RMS diff                       cells with training observations       ratio to residual scale        pooled residual scale, median
+   10   0.0001 / 0.0450 / 0.9911       0.0000 / 0.0080 / 0.1792       0.0001 / 0.0434 / 0.9911               0.01 / 5.61 / 106.06           0.0071
+   20   0.0001 / 0.0471 / 1.3524       0.0000 / 0.0088 / 0.2449       0.0001 / 0.0466 / 1.3524               0.01 / 6.67 / 146.17           0.0071
+   50   0.0001 / 0.0498 / 1.3524       0.0000 / 0.0088 / 0.2449       0.0001 / 0.0471 / 1.3524               0.01 / 6.72 / 146.17           0.0071
+  the same in the original unit (m); one fit unit = 11.66 m (median over fits of the median row scale)
+  cap   whole surface, max |diff|        RMS diff                       cells with training observations       pooled residual scale, median
+   10   0.0011 / 0.6575 / 23.1809      0.0003 / 0.1211 / 4.1902       0.0011 / 0.6321 / 23.1809              0.0890
+   20   0.0011 / 0.6700 / 31.6302      0.0003 / 0.1425 / 5.7276       0.0011 / 0.6686 / 31.6302              0.0886
+   50   0.0011 / 0.6700 / 31.6302      0.0003 / 0.1425 / 5.7276       0.0011 / 0.6686 / 31.6302              0.0886
+  at cap 50: fits not stopped by tolerance = 5 of 384
+    surface change in their last iteration, max abs (m): 0.0047 / 0.1007 / 0.1150;  share above 0.01 / 0.1 m: 0.400 / 0.200
+    their distance from the iteration-5 surface, max abs (m): 0.3379 / 1.7146 / 1.7815;  fits stopped by tolerance: 0.0011 / 0.6492 / 31.6302
+    last maximum weight change among them: median 0.010, share above 0.1 = 0.200, share above 0.5 = 0.000
+    observations per fit (median): not stopped 169, stopped 260;  windows per fit (median): 7 vs 7;  fits with a row of zero MAD scale: 0.000 vs 0.005
+  by penalty order and number of observations in the fit (halves): share stopped by tolerance at cap 5 / 10 / 20 / 50; at cap 50 the distance from the iteration-5 surface (m; median / 95% / max), its ratio to the residual scale (median / 95%), iterations used (median)
+    first-order (PS1H)   (258.5, 953.0]         fits    96   0.062 / 0.979 / 1.000 / 1.000   0.0002 / 0.1721 / 5.1811     0.00 / 1.20   6
+    first-order (PS1H)   (96.999, 258.5]        fits    96   0.052 / 0.938 / 0.958 / 0.979   0.0005 / 0.2995 / 4.9146     0.01 / 3.00   7
+    second-order (PSH)   (258.5, 953.0]         fits    96   0.000 / 0.792 / 0.990 / 1.000   0.0014 / 2.9715 / 31.6302    0.01 / 31.55   8
+    second-order (PSH)   (96.999, 258.5]        fits    96   0.000 / 0.479 / 0.885 / 0.969   0.0096 / 0.5924 / 1.7815     0.08 / 6.47   11
+
+== Simulation (Table 14 and the text of Section 4.8); 100 replicates per cell
+  reproduction at cap 5: 1800 stored rows matched; max |stored - recomputed| AUC-PR = 0.0e+00
+  contrast (mean paired difference)                           cap 5    cap 10   cap 20   cap 50    verdict by cap, tol = max(0.01, 2 SE)
+  cell 23 (contaminated normal): PSH - PS                   +0.0163  +0.0163  +0.0163  +0.0163   win / win / win / win
+  cell 23 (contaminated normal): PSH - CMI                  +0.0100  +0.0100  +0.0100  +0.0100   tie / tie / tie / tie
+  cell 22 (t3): PSH - PS                                    +0.0028  +0.0028  +0.0028  +0.0028   tie / tie / tie / tie
+  cell 22 (t3): PSH - CMI                                   +0.0052  +0.0052  +0.0052  +0.0052   tie / tie / tie / tie
+  cell 44 (flat profile, t3): PS1H - NMed                   -0.0001  -0.0001  -0.0001  -0.0001   tie / tie / tie / tie
+  cell 45 (flat profile, contaminated normal): PS1H - NMed  +0.0007  +0.0007  +0.0007  +0.0007   tie / tie / tie / tie
+  mean AUC-PR by cell (rows: cell, reference)
+    cell  0 PSH                                            0.4036  0.4036  0.4036  0.4036
+    cell  0 PS1H                                           0.4013  0.4013  0.4013  0.4013
+    cell 22 PSH                                            0.1831  0.1831  0.1831  0.1831
+    cell 22 PS1H                                           0.1825  0.1825  0.1825  0.1825
+    cell 23 PSH                                            0.1969  0.1969  0.1969  0.1969
+    cell 23 PS1H                                           0.1960  0.1960  0.1960  0.1960
+    cell 39 PSH                                            0.1825  0.1825  0.1825  0.1825
+    cell 39 PS1H                                           0.1818  0.1818  0.1818  0.1818
+    cell 40 PSH                                            0.1783  0.1784  0.1784  0.1784
+    cell 40 PS1H                                           0.1777  0.1778  0.1778  0.1778
+    cell 41 PSH                                            0.1914  0.1914  0.1914  0.1914
+    cell 41 PS1H                                           0.1907  0.1907  0.1907  0.1907
+    cell 42 PSH                                            0.1870  0.1870  0.1870  0.1870
+    cell 42 PS1H                                           0.1863  0.1863  0.1863  0.1863
+    cell 44 PSH                                            0.1917  0.1917  0.1917  0.1917
+    cell 44 PS1H                                           0.1923  0.1923  0.1923  0.1923
+    cell 45 PSH                                            0.1956  0.1956  0.1956  0.1956
+    cell 45 PS1H                                           0.1966  0.1966  0.1966  0.1966
+  training contamination (statement 'changed every reference by less than 0.01'): mean AUC-PR(p) - mean AUC-PR(p = 0)
+    cell 39 vs 22, PSH                                      -0.0006  -0.0006  -0.0006  -0.0006
+    cell 39 vs 22, PS1H                                     -0.0006  -0.0006  -0.0006  -0.0006
+    cell 40 vs 22, PSH                                      -0.0047  -0.0047  -0.0047  -0.0047
+    cell 40 vs 22, PS1H                                     -0.0047  -0.0047  -0.0047  -0.0047
+    cell 41 vs 23, PSH                                      -0.0055  -0.0055  -0.0055  -0.0055
+    cell 41 vs 23, PS1H                                     -0.0053  -0.0053  -0.0053  -0.0053
+    cell 42 vs 23, PSH                                      -0.0099  -0.0099  -0.0099  -0.0099
+    cell 42 vs 23, PS1H                                     -0.0097  -0.0097  -0.0097  -0.0097
+  convergence: Huber fits per cap = 5: 21600, 10: 21600, 20: 21600, 50: 21600
+  cap   stopped by tolerance   iterations used: median / 90% / max   max weight change at stop: median / max   surface vs cap 5 (max abs difference / node MAD scale): median / 95% / max
+    5    0.157                    5 /    5 /   5                    3.45e-03 / 6.57e-02                 0.0000 / 0.0000 / 0.0000
+   10    0.998                    6 /    8 /  10                    5.41e-04 / 7.21e-03                 0.0012 / 0.0077 / 0.1173
+   20    1.000                    6 /    8 /  20                    5.41e-04 / 3.33e-03                 0.0012 / 0.0077 / 0.1294
+   50    1.000                    6 /    8 /  21                    5.41e-04 / 1.00e-03                 0.0012 / 0.0077 / 0.1294
+  at cap 50: share of fits needing more than 5 / 10 / 20 iterations = 0.843 / 0.002 / 0.000
+  surface at stop minus surface after iteration 5 (added after the first run); median / 95% / max over fits
+  fit units = rows standardised (one noise SD is about 0.34 fit units); 'ratio' = max |diff| divided by the pooled residual scale (1.4826 MAD) of the same fit
+  cap   whole surface, max |diff|        RMS diff                       cells with training observations       ratio to residual scale        pooled residual scale, median
+   10   0.0004 / 0.0025 / 0.0438       0.0001 / 0.0005 / 0.0065       0.0004 / 0.0025 / 0.0438               0.00 / 0.01 / 0.12             0.3375
+   20   0.0004 / 0.0025 / 0.0483       0.0001 / 0.0005 / 0.0072       0.0004 / 0.0025 / 0.0483               0.00 / 0.01 / 0.13             0.3375
+   50   0.0004 / 0.0025 / 0.0483       0.0001 / 0.0005 / 0.0072       0.0004 / 0.0025 / 0.0483               0.00 / 0.01 / 0.13             0.3375
+  at cap 50: fits not stopped by tolerance = 0 of 21600
+  by penalty order and number of observations in the fit (halves): share stopped by tolerance at cap 5 / 10 / 20 / 50; at cap 50 the distance from the iteration-5 surface (fit units; median / 95% / max), its ratio to the residual scale (median / 95%), iterations used (median)
+    first-order (PS1H)   nan                    fits 10800   0.212 / 0.998 / 1.000 / 1.000   0.0004 / 0.0025 / 0.0483     0.00 / 0.01   6
+    second-order (PSH)   nan                    fits 10800   0.103 / 0.998 / 1.000 / 1.000   0.0004 / 0.0024 / 0.0274     0.00 / 0.01   6
+
+== Classification by the criteria fixed before the run
+  printed third-decimal values that differ from cap 5 at some cap: 9
+    D6: excluded, main: PSH AUC-PR (0.683, 0.682, 0.682, 0.682)
+    D6: excluded, main: PSH - PS (Table 11) (0.353, 0.352, 0.351, 0.352)
+    D6: excluded, main: PSH - CMI (Table 12) (0.148, 0.147, 0.147, 0.147)
+    D6: excluded, main, training 1/10: PS1H AUC-PR (0.387, 0.407, 0.410, 0.409)
+    HYMN: complete, main: PSH AUC-PR (0.120, 0.121, 0.121, 0.121)
+    HYMN: complete, x3: PS1H AUC-PR (0.261, 0.260, 0.260, 0.260)
+    HYMN: complete, x3: PS1H - NMed (0.002, 0.001, 0.001, 0.001)
+    HYMN: excluded, main: PS1H AUC-PR (0.225, 0.224, 0.224, 0.224)
+    HYMN: 70 % loss, complete, main: PS1H AUC-PR (0.119, 0.118, 0.118, 0.118)
+  contrasts or Remark 4 figures whose sign, verdict or printed value changes: 1
+    HYMN: 70 % loss, complete, main: PS1H - NMed
+  level = 2

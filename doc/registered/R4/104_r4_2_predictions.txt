@@ -1,0 +1,95 @@
+Formulas for the registered simulation R4-2 (no simulation is run)
+
+(D) AR(1) noise within a row, marginal variance 1
+  expected-REML fixed point for independent noise against the known REML medians (check of the approximation):
+    N     fixed point   known median
+     3    1.010         1.02
+     5    1.060         1.08
+    10    1.155         1.17
+    20    1.271         1.28
+  perfect reference, mixed anomalies of size 2: AUROC 0.8250, AUC-PR 0.4185 (same for every rho)
+  N = 10, no missing cells; V_e pooled over 12 nodes x 12 steps per sensor row; AUROC and AUC-PR from the noise-inflation curve
+    rho   cell mean V_e   lambda*   P-spline V_e (variance + bias^2)   AUROC cell mean   AUROC P-spline   gap      AUC-PR gap
+    0.0   0.0993           1.155    0.0451 (0.0428 + 0.0023)          0.8087            0.8174           +0.0087   +0.0181
+    0.3   0.0988           1.170    0.0610 (0.0586 + 0.0023)          0.8088            0.8148           +0.0060   +0.0125
+    0.6   0.0977           1.246    0.0776 (0.0750 + 0.0026)          0.8090            0.8121           +0.0032   +0.0065
+  sensitivity of the P-spline V_e to lambda at rho = 0.6 (if REML selects another value):
+    lambda  0.1: V_e = 0.0862 (0.0861 + 0.0001)
+    lambda  0.3: V_e = 0.0820 (0.0817 + 0.0003)
+    lambda  1.0: V_e = 0.0780 (0.0761 + 0.0019)
+    lambda  3.0: V_e = 0.0797 (0.0705 + 0.0093)
+
+(E) non-uniform placement: Psi(V_N, V_A; Delta) = P(|N(0, 1 + V_N)| <= |N(Delta, 1 + V_A)|)
+  V_A = mean squared centred error at the anomalous cells, V_N at the normal cells. Illustration with round values
+  (END-1 mask, N = 5: the last step carries most of the error; the registered rule uses the values measured in the run)
+    Delta   V_N    V_A    Psi(V_N, V_A)   Psi(V_e, V_e) with V_e = V_N   difference   second-order kappa_1 (V_A - V_N)
+    1.0     0.12   0.12   0.6230          0.6230                         +0.0000      +0.0000
+    1.0     0.12   0.40   0.6354          0.6230                         +0.0124      +0.0110
+    1.0     0.12   0.70   0.6483          0.6230                         +0.0254      +0.0228
+    1.0     0.12   0.06   0.6204          0.6230                         -0.0026      -0.0024
+    1.0     0.22   0.70   0.6358          0.6142                         +0.0216      +0.0189
+    3.0     0.12   0.12   0.9560          0.9560                         +0.0000      -0.0000
+    3.0     0.12   0.40   0.9442          0.9560                         -0.0118      -0.0116
+    3.0     0.12   0.70   0.9324          0.9560                         -0.0236      -0.0240
+    3.0     0.12   0.06   0.9586          0.9560                         +0.0026      +0.0025
+    3.0     0.22   0.70   0.9270          0.9467                         -0.0197      -0.0198
+
+(E2) END-1 mask, N = 5, smooth profile: per-step second moment of the reference error from the formula (illustration;
+     P-spline with lambda fixed at 1.08, interpolation = cell mean with the last observed value carried to the empty last step)
+  P-spline: V_rest = 0.086, V_last = 0.823, V_front(steps 0-5) = 0.084, V_e = 0.147
+    Delta   placement   group formula   minus perfect reference   single-variance curve minus perfect   difference from U (group formula)
+    1.0     U           0.6220          -0.0134                    -0.0150                                +0.0000
+    1.0     END         0.6521          +0.0167                    -0.0150                                +0.0301
+    1.0     FRONT       0.6192          -0.0163                    -0.0150                                -0.0028
+    3.0     U           0.9536          -0.0131                    -0.0132                                +0.0000
+    3.0     END         0.9269          -0.0398                    -0.0132                                -0.0267
+    3.0     FRONT       0.9561          -0.0106                    -0.0132                                +0.0025
+  interpolation: V_rest = 0.200, V_last = 0.794, V_front(steps 0-5) = 0.200, V_e = 0.249
+    Delta   placement   group formula   minus perfect reference   single-variance curve minus perfect   difference from U (group formula)
+    1.0     U           0.6127          -0.0227                    -0.0236                                +0.0000
+    1.0     END         0.6377          +0.0023                    -0.0236                                +0.0250
+    1.0     FRONT       0.6105          -0.0250                    -0.0236                                -0.0023
+    3.0     U           0.9441          -0.0226                    -0.0227                                +0.0000
+    3.0     END         0.9223          -0.0444                    -0.0227                                -0.0217
+    3.0     FRONT       0.9460          -0.0207                    -0.0227                                +0.0020
+
+(F) heteroscedastic steps: SD 2 at steps 0-2 (weight 1/4), SD 1 elsewhere; anomaly size 2
+  spike: share of anomalous cells in the noisy steps = 0.2348
+    perfect reference: AUROC = 0.7919; homoscedastic formula with the pooled variance 1.75 gives 0.7556; with variance 1 gives 0.8551
+    with reference error (cell-mean pattern V_H = 4 V_L):  V_L    V_H    AUROC     change per unit mean V_e
+                                                           0.02   0.08   0.7887    -0.0928
+                                                           0.05   0.20   0.7839    -0.0915
+                                                           0.10   0.40   0.7763    -0.0893
+    with a smooth pattern V_H = V_L:
+                                                           0.02   0.02   0.7893    -0.1316
+                                                           0.05   0.05   0.7854    -0.1301
+                                                           0.10   0.10   0.7792    -0.1277
+  shift: share of anomalous cells in the noisy steps = 0.2500
+    perfect reference: AUROC = 0.7914; homoscedastic formula with the pooled variance 1.75 gives 0.7556; with variance 1 gives 0.8551
+    with reference error (cell-mean pattern V_H = 4 V_L):  V_L    V_H    AUROC     change per unit mean V_e
+                                                           0.02   0.08   0.7882    -0.0920
+                                                           0.05   0.20   0.7835    -0.0906
+                                                           0.10   0.40   0.7759    -0.0884
+    with a smooth pattern V_H = V_L:
+                                                           0.02   0.02   0.7888    -0.1304
+                                                           0.05   0.05   0.7849    -0.1290
+                                                           0.10   0.10   0.7787    -0.1266
+
+(G) noise scale s with the profile unchanged (R3-1 group C; R4-1 cells 111-114 against cells 2 and 7): complete data, mixed anomalies of size 2 s
+  the cell mean has V_e / sigma^2 = (1/N)(1 - 1/(M T)) for every s; the P-spline does not, because REML selects another lambda
+  N = 5: cell mean V_e/sigma^2 = 0.1986, AUROC 0.7938, AUC-PR 0.3545 (same for every s)
+    penalty order   s     lambda*   V_e/sigma^2 (variance + bias^2)   AUROC     AUC-PR    AUC-PR minus s = 1   AUROC minus s = 1
+    2               1.0     1.060   0.0827 (0.0771 + 0.0056)         0.8113    0.3894    +0.0000               +0.0000
+    2               0.5     0.314   0.0986 (0.0948 + 0.0038)         0.8088    0.3843    -0.0052               -0.0025
+    2               2.0     4.026   0.0702 (0.0612 + 0.0090)         0.8133    0.3936    +0.0042               +0.0020
+    1               1.0     0.544   0.0956 (0.0897 + 0.0059)         0.8093    0.3852    +0.0000               +0.0000
+    1               0.5     0.168   0.1206 (0.1172 + 0.0034)         0.8054    0.3773    -0.0079               -0.0039
+    1               2.0     1.827   0.0734 (0.0635 + 0.0099)         0.8128    0.3925    +0.0073               +0.0035
+  N = 10: cell mean V_e/sigma^2 = 0.0993, AUROC 0.8087, AUC-PR 0.3840 (same for every s)
+    penalty order   s     lambda*   V_e/sigma^2 (variance + bias^2)   AUROC     AUC-PR    AUC-PR minus s = 1   AUROC minus s = 1
+    2               1.0     1.155   0.0451 (0.0428 + 0.0023)         0.8174    0.4022    +0.0000               +0.0000
+    2               0.5     0.349   0.0538 (0.0522 + 0.0016)         0.8160    0.3992    -0.0030               -0.0014
+    2               2.0     4.054   0.0380 (0.0344 + 0.0036)         0.8186    0.4047    +0.0025               +0.0012
+    1               1.0     0.612   0.0539 (0.0516 + 0.0023)         0.8160    0.3991    +0.0000               +0.0000
+    1               0.5     0.187   0.0663 (0.0651 + 0.0013)         0.8139    0.3949    -0.0042               -0.0020
+    1               2.0     1.992   0.0420 (0.0381 + 0.0039)         0.8179    0.4033    +0.0041               +0.0020

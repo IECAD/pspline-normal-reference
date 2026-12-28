@@ -2,7 +2,7 @@
 
 This repository accompanies the manuscript
 
-> A. Lim and J. H. Cho, *How Reference Error Enters Location-Specific Anomaly Detection with Incomplete Training Data*, submitted to *Mathematics* (MDPI), manuscript mathematics-4658477, resubmission.
+> A. Lim and J. H. Cho, *Location-Specific P-Spline References for Sensor Anomaly Detection with Incomplete Training Data: A Reference-Error Analysis*, submitted to *Mathematics* (MDPI), manuscript mathematics-4765374 (resubmission of mathematics-4658477), first revision.
 
 It contains the code for every analysis on public data, the configurations, the primary outputs behind the tables and figures, and the pre-registration documents with their amendments. [`REGISTRATIONS.md`](REGISTRATIONS.md) gives the chronology of every registration and how to check the recorded SHA-256 fingerprints.
 
@@ -23,7 +23,7 @@ It contains the code for every analysis on public data, the configurations, the 
 | `analysis/` | Figures, tables, cluster bootstrap, prediction variance, data checks; `analysis/out/` has their text outputs |
 | `configs/` | Data and experiment settings |
 | `results/` | Primary outputs: metrics per evaluation unit, scenario and seed; summaries; selections |
-| `doc/` | Registration documents in their original language (Korean), unedited; `doc/registered/` holds read-only copies made at registration; `정리1_유도.md` is the derivation note of Theorem 1 that was fixed with the R3-1 registration |
+| `doc/` | Registration documents in their original language (Korean), unedited; `doc/registered/` holds read-only copies made at registration; `정리1_유도.md` is the derivation note of Theorem 1 that was fixed with the R3-1 registration (its Sections 9–10 were appended on 2026-12-23; the registered first 79 lines are unchanged) |
 | `data_ext/*/` | Notes on the downloaded data (`STRUCTURE.md`: values seen before registration) |
 
 ## Data sources
@@ -60,7 +60,7 @@ The Wi-Fi loader (`src/data/d7_uji.py`) reads the extracted CSVs directly.
 
 ## Paper item → script → primary output
 
-Section and table numbers refer to the resubmitted manuscript; table numbers may shift in the typeset version.
+Section and table numbers refer to the revised manuscript (first revision of the resubmission); table numbers may shift in the typeset version.
 
 | Paper item | Script | Output |
 |---|---|---|
@@ -79,6 +79,13 @@ Section and table numbers refer to the resubmitted manuscript; table numbers may
 | Simulation study (Section 4.8, Table 14) | `expR1_5_sim.py`, `expR1_5_summarize.py` | `results/expR1/sim/` |
 | Retrospective checks of Theorem 1 on the saved outputs (Section 3.6, Table 1; Table S53) | `analysis/91_theorem1_sim_check.py` (simulation outputs); `92_theorem1_d1_check.py`, `92b_theorem1_d1_class.py` (D1 outputs; 92 reads the D1 windows and cannot be re-run here) | `analysis/out/91_theorem1_sim_check.md`, `91_theorem1_sim_points.csv`, `92_theorem1_d1_check.md`, `92_theorem1_d1_points.csv`, `92b_theorem1_d1_class.md` |
 | Registered simulation R3-1, predictions of Theorem 1 (Section 4.8, Table 15; Table S52) | `expR3_1_sim.py` (reuses `expR1_5_sim.py`); predictions written before the run `analysis/93_r3_predictions.py`; verdicts `analysis/94_r3_judge.py` | `results/expR3/sim/` (`quick_*` = code check after registration, before the full run); `analysis/out/93_r3_predictions.{md,json}`, `94_r3_judge.md` |
+| Registered simulations R4-1 (the simulations of Section 4.8 and R3-1 with 1000 replicates, AUROC next to AUC-PR) and R4-2 (one assumption of Theorem 1 relaxed at a time) (Section 4.8, Tables 1, 14 and 15; Tables S58–S61) | `expR4_sim.py` (reuses `expR1_5_sim.py` and `expR3_1_sim.py`); constants and tolerances written before the runs `analysis/103_r4_predictions.py`, `104_r4_2_predictions.py`, `105_r4_tolerance_check.py`; verdicts `analysis/106_r4_1_judge.py`, `107_r4_2_judge.py` | `results/expR4/r4-1/`, `r4-2/` (metrics per replicate; `r4-1/metrics.parquet` is 75 MB); `analysis/out/103_r4_predictions.{txt,json}`, `104_r4_2_predictions.txt`, `105_r4_tolerance_check.txt`, `106_r4_1_judge.md`, `106_r4_1_points.csv`, `106_r4_1_r3rules.md`, `107_r4_2_judge.md`, `107_r4_2_points.csv` |
+| Post hoc summaries of the R4-1 outputs (Table 1; Remark 5(c); Section 5) | `analysis/113_r4_1_table1_recheck.py`, `114_r4_ceiling_recovery.py`, `115_r4_1_rank_ratio_auroc.py` | `analysis/out/113_r4_1_table1_recheck*.txt`, `114_r4_ceiling_recovery.txt`, `115_r4_1_rank_ratio_auroc.txt` |
+| Numerical checks of Theorem 1, of its constant κ and of the bounds in its proof (Section 3.6, Proposition 6, Remark 5; Table S56); numerical integration only | `analysis/97_theorem1_remainder_check.py`, `99_theorem1_scope_check.py`, `100_kappa_sign_check.py`, `108_kappa_noise_inflation_check.py`, `116_thm1_proof_bounds.py` | `analysis/out/97_theorem1_remainder_check.txt`, `99_theorem1_scope_check.txt`, `100_kappa_sign_check.txt`, `108_kappa_noise_inflation_check.txt`, `116_thm1_proof_bounds*` |
+| Corollary 1 and Remark 6 (Section 3.6) | `analysis/98_corollary1_bias_check.py`, `117_cor1_remark6_numbers.py` | `analysis/out/98_corollary1_bias_check.txt`, `117_cor1_remark6_numbers.txt` |
+| Smoothing parameter uncertainty (Remark 3(iii); Table S54), post hoc | `analysis/101_lambda_uncertainty.py` | `analysis/out/101_lambda_uncertainty*` |
+| Sensitivity of the Huber fits to the cap on the outer iterations (Remark 4, Table 11; Table S55), post hoc | `analysis/102_huber_cap_sensitivity.py`, `109_huber_d6_trace.py`, `118_huber_objective_by_cap.py` | `results/resubmit_r1/E1_huber_cap/` |
+| AUROC on D1 under training-cell loss (Section 4.3, Table 1; Table S57), post hoc | `analysis/110_d1_loss_auroc.py`, `111_d1_class_auroc.py`, `112_d1_common_origin.py` (110 reads the D1 windows and cannot be re-run here) | `results/resubmit_r1/D1_loss_auroc/` |
 | Effect on positioning, complete training records (Section 4.9; Table S50 b–e) | `exp7_positioning.py`, `exp7_extra.py`, `exp7_d2real.py`, `exp7_summarize.py` | `results/exp7/` (`extra/`, `d2_real/`) |
 | Effect on positioning with training-cell loss (Section 4.9, Table 16; Table S50 a, c, d) | `expR2_1_positioning_missing.py` | `results/expR2/positioning_missing/` |
 | Empty-cell fraction and residual-scale inflation (Section 3.6, Figure 2) | `analysis/47_reference_error.py` | `analysis/out/47_reference_error.*` |
@@ -87,16 +94,17 @@ Section and table numbers refer to the resubmitted manuscript; table numbers may
 | Cluster bootstrap intervals (Section 3.7) | `analysis/63_math_paired_stats.py` → `analysis/76_cluster_bootstrap.py` | `results/paper/paired_*.csv` → `results/expR1/inference/` |
 | Group thresholds and false-alarm rates (Section 5) | `expR1_3_thresholds.py` | `results/expR1/thresholds/` |
 | Computing cost (Section 5) | `exp8_cost.py` | `results/exp8/` |
-| Figures, graphical abstract and tables | `analysis/60_math_figures.py`, `64_math_fig1.py`, `69_math_fig4_comparators_missing.py`, `72_graphical_abstract.py`, `67_math_tables.py` | — |
+| Figures, graphical abstract and tables | `analysis/60_math_figures.py`, `64_math_fig1.py`, `69_math_fig4_comparators_missing.py`, `72_graphical_abstract.py`, `67_math_tables.py`; `121_figures_v12.py` redraws Figure 4 and the graphical abstract with the axis label "AUC-PR" (first revision of the resubmission) | — |
 | Supplementary Tables S41–S49 (first revision) | `analysis/81_supp_revision.py` | generated from the outputs above |
 | Supplementary Tables S50–S51 (second revision; S51 = registered check on D3) | `analysis/90_supp_revision2.py`; `experiments/exp6_d3.py` | generated from the outputs above; `results/exp6/d3_real_missing/` |
 | Supplementary Tables S52–S53 (resubmission) | `analysis/95_supp_resubmit.py` | generated from the outputs above |
+| Supplementary Tables S54–S61 (first revision of the resubmission) | `analysis/119_supp_resubmit_r1.py` | generated from the outputs above |
 
 Each script's docstring states its registration document, options and outputs. Validation runs choose settings; the test split was scored once after the choice was fixed.
 
 ## Registrations
 
-Every experiment was registered in writing before it was run; results were appended to the same document afterwards, never edited above. Post-hoc or exploratory additions are marked as such in the documents. [`REGISTRATIONS.md`](REGISTRATIONS.md) lists them in time order, with what was seen before each, and explains how the fingerprints recorded for the revisions and the resubmission can be checked against the files here.
+Every experiment was registered in writing before it was run; results were appended to the same document afterwards, never edited above. Post-hoc or exploratory additions are marked as such in the documents. [`REGISTRATIONS.md`](REGISTRATIONS.md) lists them in time order, with what was seen before each, and explains how the fingerprints recorded for the revisions, the resubmission and its first revision can be checked against the files here.
 
 ## Licence
 
